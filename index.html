@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>#LaFrancedeMacron</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <!-- Zone de jeu -->
+  <div id="game" class="responsive-container">
+    <!-- Zone des actions du joueur -->
+    <div id="clickzone" class="section">
+      <!-- Zone du clic principal -->
+      <div class="clickzone-section" id="main-click">
+	<h1>Solde de votre compte :<br /> <span id="score">0</span> €</h1>
+	<p>Revenu/sec : <span id="revenus">0</span> €</p>
+	<button id="click-btn" class="main-btn">Travailler (35H)</button>
+	<p>Points par clic : <span id="points-par-clic">0</span> €</p>
+	<div id="timer">Temps restant : 04:00</div>
+	<!-- Zone des boutons d'achats -->
+	<div id="boutons">
+	  <div class="clickzone-section" id="clickzone-formation">
+	    <button id="upg-bac3" class="edc-btn" disabled>Bac +3</button>
+            <button id="upg-bac5" class="edc-btn" disabled>Bac +5</button>
+            <button id="upg-bac8" class="edc-btn" disabled>Bac +8</button>
+	  </div>
+	  <div class="clickzone-section" id="clickzone-financier">
+	    <button id="buy-action" class="act-btn" disabled>+1 Action</button>
+	    <button id="sell-action" class="act-btn" disabled>-1 Action</button>
+	    <p class="act-btn indic-btn"><span id="nb-actions">0</span> Actions</p>
+	    <p class="act-btn indic-btn"><span id="revenus-actions">0</span>€/s</p>
+	  </div>
+	  <div class="clickzone-section" id="clickzone-entreprise">
+	    <button id="unlock-entreprise" class="unlock-btn">Fonder une entreprise</button>
+	    <div id="entreprise-section" class="hidden">
+	      <button id="buy-salarie" class="ent-btn" disabled>+1 Salarié</button>
+              <button id="buy-machine" class="ent-btn" disabled>+1 Machine</button>
+	      <p class="ent-btn indic-btn"><span id="nb-salaries">0</span> Salariés</p>
+	      <p class="ent-btn indic-btn"><span id="revenus-salaries">0</span>€/s</p>	      
+	    </div>
+	  </div>
+	  <div class="clickzone-section" id="clickzone-immobilier">
+	    <button id="buy-immo" class="immo-btn" disabled>+1 Logement</button>
+	    <button id="sell-immo" class="immo-btn" disabled>-1 Logement</button>
+	    <p class="immo-btn indic-btn"><span id="nb-immo">0</span> Logements</p>
+	    <p class="immo-btn indic-btn"><span id="revenus-immo">0</span>€/s</p>	    
+	  </div>
+	</div>
+      </div>
+    </div>
+    <!-- Zone des informations -->
+    <div id="infos" class="section">
+      <h2>Informations</h2>
+      <table>
+	<tr class="infos-educ">
+	  <td>Bac +3</td>
+	  <td>30 000 €</td>
+	  <td>+55 €/clic</td>
+	</tr>
+	<tr class="infos-educ">
+	  <td>Bac +5</td>
+	  <td>20 000 €</td>
+	  <td>+120 €/clic</td>
+	</tr>
+	<tr class="infos-educ">
+	  <td>Bac +8</td>
+	  <td>30 000 €</td>
+	  <td>+500 €/clic</td>
+	</tr>
+	<tr class="infos-finance">
+	  <td>Action</td>
+	  <td>1000 €</td>
+	  <td>6 €/s</td>
+	</tr>
+	<tr class="infos-entreprise">
+	  <td>Fonder son entreprise</td>
+	  <td>10 000 €</td>
+	  <td></td>
+	</tr>
+	<tr class="infos-entreprise">
+	  <td>Embauche d'un salarié</td>
+	  <td>15 000 €</td>
+	  <td>300 €/s</td>
+	</tr>
+	<tr class="infos-entreprise">
+	  <td>Achat d'une machine</td>
+	  <td>30 000 €</td>
+	  <td>+50 €/s pour chaque salarié</td>
+	</tr>
+	<tr class="infos-immobilier">
+	  <td>Logement</td>
+	  <td>150 000 €</td>
+	  <td>600 €/s</td>
+	</tr>
+      </table>
+    </div>
+  </div>
+  <!-- Introduction du jeu -->
+  <div id="intro" class="responsive-container section">
+    <h1>#LaFrancedeMacron</h1>
+    <p>Essayez de survivre et de faire le million dans la France de
+      Macron.<br />Chaque seconde représente un mois au cours duquel
+      vous devez subvenir à vos besoins. Vous pouvez travailler,
+      améliorer votre salaire en passant des diplômes, ou même investir
+      comme un bon bourgeois.<br />Vous avez 20 ans pour devenir
+      millionnaire, soit 4 minutes, alors bougez-vous et traversez la rue!</p>
+    <div id="selection-difficulte">
+      <button class="diff-btn" data-val="prolo"><h4>Prolo</h4>Miskin, c'est chaud</button>
+      <button class="diff-btn" data-val="etudiant"><h4>Étudiant</h4>Vous avez un prêt à la Banque Postale</button>
+      <button class="diff-btn" data-val="jeunesse-doree"><h4>Jeunesse Dorée</h4>Papa et Maman paient les factures</button>
+      <button class="diff-btn" data-val="heritier"><h4>Héritier·e</h4>Vous démarrez avec un logement</button>
+      <button class="diff-btn" data-val="pistonne"><h4>Fils De Patron</h4>Papa vous confie sa boîte</button>
+      <button class="diff-btn" data-val="epargnant"><h4>Épargnant</h4>Mamie a rempli le livret A</button>
+    </div>
+  </div>
+  <!-- Écrans de fin -->
+  <div id="endgame" class="responsive-container">
+    <!-- Écran de victoire -->
+    <div id="win" class="section">
+      <h1>C'était notre projet!</h1>
+      <p>Dans la vie, il y a ceux qui réussissent, et ceux qui ne sont
+	rien.</p>
+      <p>Félicitations, vous êtes devenu un champion de la start-up
+	nation en <span id="time-score">0</span>!</p>
+      <img src="win.webp" alt="">
+      <button onclick="location.reload()">REJOUER</button>
+    </div>
+    <!-- Écran de défaite -->
+    <div id="game-over" class="section">
+      <h1>Ce n'est pas un échec...</h1>
+      <p>Disons plutôt que ça n'a pas marché.</p>
+      <p>Votre solde:<br /><span id="final-score">0</span> €</p>
+      <img src="game-over.webp" alt="">
+      <button onclick="location.reload()">REJOUER</button>
+    </div>
+    <!-- Statistiques de la partie -->
+    <!-- <div id="stats" class="section"> -->
+    <!--   <p>Heures travaillées par semaine: <span id="heures-par-semaine">0</span> -->
+    <!-- 	<br />Revenus issus du travail: <span id="travail">0</span> € -->
+    <!-- 	<br />Revenus issus du capital: <span id="capital">0</span> €</p> -->
+    <!-- </div> -->
+  </div>
+  <!-- Overlay pour les événements -->
+   <div id="evenementOverlay" class="section">
+		<h1 id="evenementTitre">Titre de l'évenement</h1>
+		<p id="evenementDescription">Description de l'événement</p>
+		<img id="evenementImage" src="">
+		<button id="btnResume">Reprendre le jeu</button>
+   </div>
+  <!-- Code JS du jeu -->
+   <script src="francedemacron.js"></script>
+   <!-- Privacy-friendly analytics by Plausible -->
+   <script async src="https://plausible.jbesse.info/js/pa-FCLeuZlexsair0GDDU6nh.js"></script>
+   <script>
+     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+     plausible.init()
+   </script>
+
+</body>
+</html>
