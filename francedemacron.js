@@ -232,7 +232,7 @@ function criseFinanciere() {
         evenement(
             "Qui aurait pu prédire?",
             "Le marché s'est effondré. Vous perdez la moitié de vos actions",
-            "crash.webp"
+            "assets/img/crash.webp"
         );
     }
 }
@@ -366,7 +366,7 @@ clickBtn.addEventListener('click', () => {
         evenement(
             "Ne cédons rien aux fainéants",
             "Vous avez trop travaillé. Reposez-vous.",
-            "burnout.webp"
+            "assets/img/burnout.webp"
         );
     }
     pointsParClicDisplay.innerText = pointsParClic;
@@ -375,7 +375,7 @@ clickBtn.addEventListener('click', () => {
         evenement(
             "Le meilleur moyen de se payer un costard",
             "Quand vous cliquez sur travailler, vous gagnez l'équivalent d'une semaine de travail. Vous pouvez améliorer votre salaire en passant des diplômes.",
-            "travail.webp"
+            "assets/img/travail.webp"
         );
     }
     updateUI();
@@ -420,7 +420,7 @@ btnUnlockEnt.addEventListener('click', () => {
             evenement(
                 "Start-up Nation",
                 "Devenez entrepreneur! Vous faites 300€ de profit sur chaque travailleur, et ce taux augmente de 50€ par machine.",
-                "entreprise.webp"
+                "assets/img/entreprise.webp"
             );
         }
         entSection.classList.remove('hidden');
@@ -438,7 +438,7 @@ btnSalarie.addEventListener('click', () => {
             evenement(
                 "Start-up Nation",
                 "Devenez entrepreneur! Vous faites 300€ de profit sur chaque travailleur, et ce taux augmente de 50€ par machine.",
-                "entreprise.webp"
+                "assets/img/entreprise.webp"
             );
         }
         calculRevenus();
@@ -456,7 +456,7 @@ btnMachine.addEventListener('click', () => {
             evenement(
                 "Start-up Nation",
                 "Devenez entrepreneur! Vous faites 300€ de profit sur chaque travailleur, et ce taux augmente de 50€ par machine.",
-                "entreprise.webp"
+                "assets/img/entreprise.webp"
             );
         }
         calculRevenus();
@@ -473,7 +473,7 @@ btnBuyAction.addEventListener('click', () => {
             evenement(
                 "Mozart de la finance",
                 "Vous pouvez acheter et revendre des actions. Une action coûte 1 000€, et rapporte 6€ par seconde.",
-                "finance.webp"
+                "assets/img/finance.webp"
             );
         }
         calculRevenus();
@@ -499,7 +499,7 @@ btnBuyImmo.addEventListener('click', () => {
             evenement(
                 "Ami d'Airbnb",
                 "Vous pouvez acheter et revendre des logements. Un logement coûte 150 000€, et rapporte 600€ par seconde.",
-                "immobilier.webp"
+                "assets/img/immobilier.webp"
             );
         }
         calculRevenus();
@@ -516,7 +516,7 @@ btnSellImmo.addEventListener('click', () => {
             evenement(
                 "Ami d'Airbnb",
                 "Vous pouvez acheter et revendre des logements. Un logement coûte 150 000€, et rapporte 600€ par seconde.",
-                "immobilier.webp"
+                "assets/img/immobilier.webp"
             );
         }
         calculRevenus();
