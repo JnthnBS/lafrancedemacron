@@ -93,6 +93,7 @@ const entSection = document.getElementById('entreprise-section');
 const btnSalarie = document.getElementById('buy-salarie');
 const btnMachine = document.getElementById('buy-machine');
 const nbSalariesDisplay = document.getElementById('nb-salaries');
+const nbMachinesDisplay = document.getElementById('nb-machines');
 const revenuEntrepriseDisplay = document.getElementById('revenus-salaries');
 // Boutons Immobilier
 const btnBuyImmo = document.getElementById('buy-immo');
@@ -267,7 +268,8 @@ function updateUI() {
 	// Affichage des informations pour chaque section
 	nbActionsDisplay.innerText = formatNombreFr(nbActions);
 	revenuFinanceDisplay.innerText = formatNombreFr(gainFinance);
-	nbSalariesDisplay.innerText = formatNombreFr(nbSalaries);
+    nbSalariesDisplay.innerText = formatNombreFr(nbSalaries);
+    	nbMachinesDisplay.innerText = formatNombreFr(nbMachines);
 	revenuEntrepriseDisplay.innerText = formatNombreFr(revenuEntreprise);
 	nbLogementsDisplay.innerText = formatNombreFr(nbLogements);
 	revenuImmobilierDisplay.innerText = formatNombreFr(revenuImmobilier);
